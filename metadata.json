@@ -1,0 +1,6 @@
+{
+  "name": "Fortech Engineering",
+  "description": "Multidisciplinary engineering contractor supporting South Africa's mining and heavy industrial sectors with fabrication, structural, mechanical, civil, electrical, and geotechnical solutions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

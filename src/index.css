@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-industrial-950: #0A0E14;
+  --color-industrial-900: #11161D;
+  --color-industrial-800: #1A222C;
+  --color-industrial-700: #2B3543;
+  --color-industrial-600: #424F61;
+  --color-industrial-500: #5B6778;
+  --color-industrial-400: #7B8797;
+  --color-industrial-300: #B4BCC6;
+  --color-industrial-200: #D8DCE2;
+  --color-industrial-100: #ECEEF2;
+  --color-industrial-50: #F5F6F8;
+
+  --color-safety-600: #B84A14;
+  --color-safety-500: #D95D1E;
+  --color-safety-400: #EA7336;
+  --color-steel-blue: #1D3B5C;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: #11161D;
+    background-color: #FFFFFF;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: #D95D1E;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle architectural grid background for blueprint schematic plates */
+.schematic-grid-dark {
+  background-color: #11161D;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.schematic-grid-light {
+  background-color: #F5F6F8;
+  background-image:
+    linear-gradient(to right, rgba(17, 22, 29, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 22, 29, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
