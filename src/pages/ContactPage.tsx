@@ -47,7 +47,7 @@ export function ContactPage() {
   useDocumentMeta({
     title: 'Contact Us & Request a Quote',
     description:
-      'Contact Fortech Engineering in Mapela, Limpopo. Call +27 73 208 6659, email info@fortechengineering.co.za, or prepare a detailed engineering enquiry.',
+      'Contact Fortech Engineering at 67 Sussex Street, Mokopane, 0600, Limpopo. Call +27 73 208 6659, email info@fortechengineering.co.za, or prepare a detailed engineering enquiry.',
   });
 
   useEffect(() => {
@@ -163,7 +163,7 @@ export function ContactPage() {
                 Office &amp; Operating Details
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[#424F61]">
-                {COMPANY_INFO.legalName} operates from Mapela in Limpopo, supporting mining and heavy industrial clients across the region and South Africa.
+                {COMPANY_INFO.legalName} operates from 67 Sussex Street, Mokopane, 0600, Limpopo, supporting mining and heavy industrial clients across the region and South Africa.
               </p>
 
               <dl className="mt-8 space-y-6 border-t border-b border-[#D8DCE2] py-8">
@@ -240,10 +240,10 @@ export function ContactPage() {
               <div className="mt-8">
                 <div className="mb-3 flex items-center justify-between">
                   <span className="text-xs font-mono uppercase tracking-[0.08em] text-[#5B6778]">
-                    Mapela · Limpopo Location
+                    Mokopane · Limpopo Location
                   </span>
                   <a
-                    href="https://www.openstreetmap.org/?mlat=-24.085&mlon=28.925#map=11/-24.085/28.925"
+                    href="https://www.openstreetmap.org/?mlat=-24.1944&mlon=29.0097#map=14/-24.1944/29.0097"
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 text-xs font-semibold text-[#11161D] transition-colors hover:text-[#D95D1E]"
@@ -254,14 +254,14 @@ export function ContactPage() {
                 </div>
                 <div className="overflow-hidden border border-[#D8DCE2] bg-[#F5F6F8]">
                   <iframe
-                    title="Mapela, Limpopo, South Africa location map"
-                    src="https://www.openstreetmap.org/export/embed.html?bbox=28.75%2C-24.22%2C29.10%2C-23.95&layer=mapnik"
+                    title="67 Sussex Street, Mokopane, Limpopo location map"
+                    src="https://www.openstreetmap.org/export/embed.html?bbox=28.94%2C-24.24%2C29.08%2C-24.14&layer=mapnik"
                     loading="lazy"
                     className="h-64 w-full border-0"
                   />
                 </div>
                 <p className="mt-2 text-xs text-[#7B8797]">
-                  Regional map centered on Mapela, Limpopo. Contact our office for exact gate directions prior to site visits.
+                  Map centered on Mokopane, 0600, Limpopo. Contact our office for directions prior to site visits.
                 </p>
               </div>
             </div>

@@ -23,8 +23,7 @@ export interface ServiceItem {
     | 'component-repairs'
     | 'corrosion-protection'
     | 'dewatering'
-    | 'safety-products'
-    | 'saint-gobain';
+    | 'safety-products';
   relatedProjectSlugs: string[];
   verificationNote?: string;
 }
@@ -72,6 +71,8 @@ export const IMAGES = {
   heroMining: '/src/assets/images/hero_mining_engineering_1797752015604.jpg',
   truckBumper: '/src/assets/images/project_truck_bumper_1797752017229.jpg',
   slopeStabilisation: '/src/assets/images/project_slope_stabilisation_1797752017029.jpg',
+  nylonNetWide: '/assets/aistudio/WhatsApp_Image_2026-12-20_at_23.18.26_f96282cf.jpeg',
+  nylonNetRopeAccess: '/assets/aistudio/WhatsApp_Image_2026-12-20_at_23.20.08_c1287898.jpeg',
   workshopPortal: '/src/assets/images/project_workshop_portal_1797752016807.jpg',
   mechanicalPiping: '/src/assets/images/service_mechanical_piping_1797752019346.jpg',
   electricalSwitchgear: '/src/assets/images/service_electrical_civil_1797752018463.jpg',
@@ -81,10 +82,10 @@ export const COMPANY_INFO = {
   name: 'Fortech Engineering',
   legalName: 'Fortech Engineering t/a Dilekedi (Pty) Ltd.',
   tagline: 'Precision Engineering. Industrial Excellence. Reliable Solutions.',
-  addressLine1: '35HH Danisane Village',
-  addressLine2: 'Mapela, 0610',
+  addressLine1: '67 Sussex Street',
+  addressLine2: 'Mokopane, 0600',
   region: 'Limpopo, South Africa',
-  fullAddress: '35HH Danisane Village, Mapela, 0610, Limpopo, South Africa',
+  fullAddress: '67 Sussex Street, Mokopane, 0600, Limpopo, South Africa',
   phonePrimary: '+27 73 208 6659',
   phonePrimaryHref: 'tel:+27732086659',
   phoneSecondary: '+27 72 947 0329',
@@ -223,22 +224,22 @@ export const SERVICES: ServiceItem[] = [
     id: 'geotechnical-engineering',
     number: '06',
     slug: 'geotechnical-engineering',
-    title: 'Geotechnical Engineering',
-    shortTitle: 'Geotechnical Engineering',
+    title: 'Geotechnical Engineering & Rope Access',
+    shortTitle: 'Geotechnical & Rope Access',
     category: 'Geotechnical',
-    summary: 'Slope stabilisation, rock bolting, high-wall reinforcement mesh, and rope-access rock scaling.',
+    summary: 'Slope stabilisation, high-wall nylon rockfall netting, rock bolting, rope-access scaling, and cleaning of silos and bins on mining plants.',
     description:
-      'High-wall ground support and slope stabilisation solutions engineered for active mining benches and steep industrial cuttings. Executed with disciplined rope-access safety systems to mitigate rockfall hazards and protect personnel and haulage infrastructure.',
+      'High-wall ground support, nylon rockfall protection netting, and specialised industrial rope-access solutions engineered for active mining benches, steep cuttings, and processing plants. Executed with disciplined rope-access safety systems including cleaning of silos and bins on mining plants.',
     capabilities: [
       'Open-pit high-wall slope stabilisation',
+      'Nylon net installation on high walls for rockfall protection',
       'Precision drilling and rock bolt installation',
-      'High-wall steel reinforcement mesh netting',
       'Rope-access rock scaling and loose-rock clearing',
-      'Bench protection and ground support execution',
-      'Safety-critical work execution in active pit environments',
+      'Rope-access cleaning of silos and bins on mining plants',
+      'Bench protection and safety-critical execution in active pits',
     ],
-    image: IMAGES.slopeStabilisation,
-    imageAlt: 'Open-pit mine high-wall rock slope stabilized with galvanized steel reinforcement mesh and anchored rock bolts',
+    image: IMAGES.nylonNetWide,
+    imageAlt: 'High-wall rock face protected with yellow nylon rockfall protection netting',
     relatedProjectSlugs: ['slope-stabilisation-net-ground-support'],
   },
   {
@@ -349,27 +350,26 @@ export const SERVICES: ServiceItem[] = [
     ],
   },
   {
-    id: 'saint-gobain-systems',
+    id: 'plant-electricians-instrumentation',
     number: '12',
-    slug: 'saint-gobain-systems',
-    title: 'Saint-Gobain Systems',
-    shortTitle: 'Saint-Gobain Systems',
-    category: 'Civil',
-    summary: 'Architectural insulation, thermal lining, acoustic insulation, Gyproc & Isover systems, dry-lining, and passive fire protection.',
+    slug: 'plant-electricians-instrumentation-mechanicians',
+    title: 'Plant Electricians & Instrumentation Mechanicians',
+    shortTitle: 'Electricians & Instrumentation',
+    category: 'Electrical',
+    summary: 'Qualified plant electricians and instrumentation mechanicians supporting mining processing plants, fault-finding, calibration, and maintenance.',
     description:
-      'Integration and installation support for Saint-Gobain architectural and industrial lining systems. Solutions cover thermal efficiency, acoustic control, dry-lining assemblies, and passive fire protection for industrial offices, control rooms, and commercial facilities.',
+      'Dedicated electrical and instrumentation maintenance support for mining processing plants and heavy industrial operations. Our electricians and instrumentation mechanicians assist with breakdown response, planned maintenance, loop checks, sensor calibration, and control reliability.',
     capabilities: [
-      'Architectural and industrial thermal insulation',
-      'Acoustic insulation and sound attenuation linings',
-      'Gyproc dry-lining and wall partitioning systems',
-      'Isover thermal and acoustic insulation installation',
-      'Passive fire protection system integration',
-      'Technical coordination for compliant building envelopes',
+      'Plant electrical maintenance and fault-finding',
+      'Instrumentation mechanician support for processing plants',
+      'Instrument calibration, testing, and control loop checks',
+      'Field sensors, transmitters, valves, and actuator servicing',
+      'Motor control centre (MCC) and switchgear support',
+      'Shutdown, commissioning, and ongoing plant technical support',
     ],
-    schematicType: 'saint-gobain',
+    image: IMAGES.electricalSwitchgear,
+    imageAlt: 'Industrial plant electrical switchgear, control cabinets, and instrumentation distribution room',
     relatedProjectSlugs: ['structural-workshop-improvements-portal-frame'],
-    verificationNote:
-      'Preferred integration partner status is retained as listed on the existing Fortech Engineering website and remains subject to direct verification. Specific manufacturer guarantees and performance ratings are supplied only upon confirmation of project specification.',
   },
 ];
 
@@ -414,15 +414,15 @@ export const PROJECTS: ProjectItem[] = [
     client: 'Valterra Platinum Mine',
     category: 'Geotechnical',
     summary:
-      'High-wall slope stabilisation, rock bolting, reinforcement mesh netting, and rope-access rock scaling.',
+      'High-wall slope stabilisation, nylon rockfall protection netting, rock bolting, and rope-access rock scaling.',
     description:
-      'Executed high-wall ground support and slope stabilisation works along steep open-pit rock faces at Sandsloot Pit. Utilizing disciplined rope-access procedures, the project integrated mechanical scaling, anchored rock bolts, and steel reinforcement mesh to protect haul roads and pit personnel.',
-    image: IMAGES.slopeStabilisation,
-    imageAlt: 'Steep open-pit mine high-wall stabilized with galvanized steel reinforcement mesh and rock bolts at Sandsloot Pit',
+      'Executed high-wall ground support and slope stabilisation works along steep open-pit rock faces at Sandsloot Pit. Utilizing disciplined rope-access procedures, the project integrated mechanical scaling, anchored rock bolts, and high-wall nylon rockfall protection netting to protect haul roads and pit personnel.',
+    image: IMAGES.nylonNetWide,
+    imageAlt: 'Steep open-pit mine high-wall protected with yellow nylon rockfall protection netting at Sandsloot Pit',
     scopeOfWork: [
       'Rope-access rock scaling to safely clear loose rock hazards',
+      'Nylon net installation on high walls for rockfall protection',
       'High-wall rock bolting and anchor installation',
-      'Galvanized steel reinforcement mesh netting deployment',
       'Bench edge ground support execution in active mining environment',
       'Safety-focused access control and work-zone supervision',
     ],
@@ -431,8 +431,8 @@ export const PROJECTS: ProjectItem[] = [
       { label: 'Site Location', value: 'Sandsloot Pit' },
       { label: 'Project Year', value: '2024' },
       { label: 'Access Method', value: 'Rope-access geotechnical execution' },
-      { label: 'Primary Discipline', value: 'Geotechnical Engineering & Safety Systems' },
-      { label: 'Ground Support', value: 'Rock bolting & reinforcement mesh netting' },
+      { label: 'Primary Discipline', value: 'Geotechnical Engineering & Rope Access' },
+      { label: 'Ground Support', value: 'Nylon rockfall netting & rock bolting' },
     ],
     relatedServiceIds: ['geotechnical-engineering', 'industrial-safety-products', 'project-management'],
   },
@@ -491,6 +491,26 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gal-3',
+    title: 'High-Wall Nylon Rockfall Protection Net',
+    category: 'Geotechnical',
+    location: 'Sandsloot Pit · High Wall',
+    caption: 'Yellow nylon rockfall protection netting draped and secured across a steep open-pit high wall to protect haul roads and personnel.',
+    image: IMAGES.nylonNetWide,
+    imageAlt: 'Wide view of yellow nylon rockfall protection net installed across a steep rock high wall',
+    relatedProjectSlug: 'slope-stabilisation-net-ground-support',
+  },
+  {
+    id: 'gal-3b',
+    title: 'Rope-Access Nylon Net Installation',
+    category: 'Geotechnical',
+    location: 'Sandsloot Pit · Rope Access',
+    caption: 'Rope-access technicians working on steep high-wall terrain installing and securing nylon rockfall protection netting.',
+    image: IMAGES.nylonNetRopeAccess,
+    imageAlt: 'Rope-access technicians installing yellow nylon rockfall protection netting on a steep high wall',
+    relatedProjectSlug: 'slope-stabilisation-net-ground-support',
+  },
+  {
+    id: 'gal-3c',
     title: 'High-Wall Reinforcement Mesh & Rock Bolting',
     category: 'Geotechnical',
     location: 'Sandsloot Pit · 2024',
@@ -673,7 +693,7 @@ export const COMPANY_VALUES = [
   {
     title: 'Local Capability & Growth',
     description:
-      'Operating from Mapela in Limpopo, we contribute to South Africa’s industrial capacity and mining supply chain development.',
+      'Operating from Mokopane in Limpopo, we contribute to South Africa’s industrial capacity and mining supply chain development.',
   },
 ];
 

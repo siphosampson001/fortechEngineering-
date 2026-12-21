@@ -34,7 +34,7 @@ export function AboutPage() {
                 Practical Engineering Execution From Limpopo to Heavy Industry
               </h2>
               <p className="mt-5 text-base leading-[1.75] text-[#424F61]">
-                Operating from Danisane Village in Mapela, Limpopo, Fortech Engineering t/a Dilekedi (Pty) Ltd. supports active mining and industrial facilities with coordinated mechanical, structural, civil, electrical, fabrication, and geotechnical services.
+                Operating from 67 Sussex Street in Mokopane, Limpopo, Fortech Engineering t/a Dilekedi (Pty) Ltd. supports active mining and industrial facilities with coordinated mechanical, structural, civil, electrical, instrumentation, fabrication, and geotechnical services.
               </p>
               <p className="mt-4 text-base leading-[1.75] text-[#424F61]">
                 Rather than separating technical design from site construction, our multidisciplinary model connects engineering calculations, CAD and BIM documentation, fabrication quality control, and safe on-site execution under a single accountable team.
@@ -51,7 +51,7 @@ export function AboutPage() {
                 </div>
                 <div>
                   <dt className="text-xs font-mono uppercase text-[#7B8797]">Office Location</dt>
-                  <dd className="mt-1 text-sm font-semibold text-[#11161D]">Mapela, 0610, Limpopo</dd>
+                  <dd className="mt-1 text-sm font-semibold text-[#11161D]">67 Sussex Street, Mokopane, 0600</dd>
                 </div>
                 <div>
                   <dt className="text-xs font-mono uppercase text-[#7B8797]">Operating Hours</dt>

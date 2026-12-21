@@ -92,21 +92,6 @@ export function ServiceSchematic({ type, number, title }: ServiceSchematicProps)
             <text x="122" y="166" fill="#B4BCC6" fontSize="9" fontFamily="IBM Plex Mono">IMPACT GUARD ENVELOPE</text>
           </svg>
         )}
-
-        {type === 'saint-gobain' && (
-          <svg viewBox="0 0 360 180" className="h-full w-full max-w-[340px]" fill="none">
-            <rect x="64" y="32" width="16" height="118" fill="#B4BCC6" fillOpacity="0.85" />
-            <rect x="86" y="32" width="44" height="118" fill="none" stroke="#424F61" strokeWidth="1.2" />
-            <path d="M90 42 C102 36, 114 48, 126 42 M90 58 C102 52, 114 64, 126 58 M90 74 C102 68, 114 80, 126 74 M90 90 C102 84, 114 96, 126 90 M90 106 C102 100, 114 112, 126 106 M90 122 C102 116, 114 128, 126 122 M90 138 C102 132, 114 144, 126 138" stroke="#D95D1E" strokeWidth="1.2" />
-            <rect x="136" y="32" width="16" height="118" fill="#B4BCC6" fillOpacity="0.85" />
-            <line x1="176" y1="54" x2="210" y2="54" stroke="#B4BCC6" strokeWidth="1" />
-            <line x1="176" y1="90" x2="210" y2="90" stroke="#D95D1E" strokeWidth="1" />
-            <line x1="176" y1="126" x2="210" y2="126" stroke="#B4BCC6" strokeWidth="1" />
-            <text x="218" y="57" fill="#ECEEF2" fontSize="9" fontFamily="IBM Plex Mono">DRY-LINING BOARD</text>
-            <text x="218" y="93" fill="#EA7336" fontSize="9" fontFamily="IBM Plex Mono">THERMAL / ACOUSTIC</text>
-            <text x="218" y="129" fill="#B4BCC6" fontSize="9" fontFamily="IBM Plex Mono">FIRE-RATED ASSEMBLY</text>
-          </svg>
-        )}
       </div>
 
       <div className="flex items-center justify-between border-t border-[#2B3543] pt-3 text-xs text-[#B4BCC6]">

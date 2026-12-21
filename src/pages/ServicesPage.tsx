@@ -20,7 +20,7 @@ export function ServicesPage() {
   useDocumentMeta({
     title: 'Engineering Services & Capabilities',
     description:
-      'Explore Fortech Engineering’s 12 multidisciplinary services: mechanical engineering, structural, electrical, project management, steel fabrication, geotechnical, civil, corrosion protection, dewatering, safety products, and Saint-Gobain systems.',
+      'Explore Fortech Engineering’s 12 multidisciplinary services including plant electricians & instrumentation mechanicians, geotechnical rope access, silo and bin cleaning, mechanical, structural, steel fabrication, and civil works.',
   });
 
   useEffect(() => {

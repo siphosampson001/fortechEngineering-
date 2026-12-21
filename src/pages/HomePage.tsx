@@ -18,38 +18,56 @@ import {
 import { MediaFrame } from '../components/MediaFrame';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
-const HERO_SLIDES = [
+const HERO_SLIDES: { src: string; alt: string; label: string; position?: string }[] = [
+  {
+    src: IMAGES.nylonNetWide,
+    alt: 'Yellow nylon rockfall protection net installed across a steep mining high wall',
+    label: 'High-Wall Nylon Rockfall Net',
+    position: 'object-center',
+  },
+  {
+    src: IMAGES.nylonNetRopeAccess,
+    alt: 'Rope-access technicians installing yellow nylon rockfall protection netting on a steep high wall',
+    label: 'Rope-Access High-Wall Net Installation',
+    position: 'object-[center_42%]',
+  },
   {
     src: IMAGES.heroMining,
     alt: 'Open-pit platinum mining operation and structural steel processing infrastructure in South Africa at golden hour',
     label: 'Open-Pit Mining Infrastructure',
+    position: 'object-center',
   },
   {
     src: IMAGES.slopeStabilisation,
     alt: 'Open-pit mine high-wall rock slope stabilized with galvanized steel mesh netting and rock bolts',
     label: 'Slope Stabilisation & Ground Support',
+    position: 'object-center',
   },
   {
     src: IMAGES.truckBumper,
     alt: 'Custom-welded heavy steel mining haul truck bumper and impact shield fabrication inside workshop',
     label: 'Heavy Truck Bumper Fabrication',
+    position: 'object-center',
   },
   {
     src: IMAGES.workshopPortal,
     alt: 'Completed 1,200 square metre dark steel portal frame workshop with concrete slab and V-drain',
     label: 'Structural Steel Portal Frame Workshop',
+    position: 'object-center',
   },
   {
     src: IMAGES.mechanicalPiping,
     alt: 'Industrial process piping manifold, flanged valves, and galvanized HVAC ductwork',
     label: 'Process Piping & Mechanical Systems',
+    position: 'object-center',
   },
   {
     src: IMAGES.electricalSwitchgear,
     alt: 'Industrial electrical switchgear and power distribution room with overhead galvanized cable trays',
     label: 'Power Distribution & Switchgear',
+    position: 'object-center',
   },
-] as const;
+];
 
 export function HomePage() {
   const [activeSlide, setActiveSlide] = useState(0);
@@ -68,8 +86,9 @@ export function HomePage() {
     return () => window.clearInterval(timer);
   }, []);
 
-  const featuredServices = SERVICES.filter((s) => Boolean(s.image));
-  const secondaryServices = SERVICES.filter((s) => !s.image);
+  const featuredServices = SERVICES.filter((s) => Boolean(s.image)).slice(0, 6);
+  const featuredIds = new Set(featuredServices.map((s) => s.id));
+  const secondaryServices = SERVICES.filter((s) => !featuredIds.has(s.id));
 
   return (
     <div>
@@ -90,7 +109,9 @@ export function HomePage() {
               decoding={index === 0 ? 'sync' : 'async'}
               referrerPolicy="no-referrer"
               aria-hidden={!isActive}
-              className={`absolute inset-0 h-full w-full object-cover object-center transition-all duration-1000 ease-in-out ${
+              className={`absolute inset-0 h-full w-full object-cover transition-all duration-1000 ease-in-out ${
+                slide.position ?? 'object-center'
+              } ${
                 isActive ? 'scale-100 opacity-100' : 'scale-[1.03] opacity-0'
               }`}
             />
@@ -117,7 +138,7 @@ export function HomePage() {
                 {COMPANY_INFO.legalName} is a South African multidisciplinary engineering contractor focused on mining operations, industrial plants, and civil infrastructure. From technical drafting and steel fabrication to slope stabilisation and workshop expansions, our work bridges sound engineering design with disciplined on-site execution.
               </p>
               <p className="mt-5 text-base leading-[1.75] text-[#424F61]">
-                Based in Mapela, Limpopo, we support active operations with practical solutions designed around safety, durability, and compliance with South African National Standards (SANS).
+                Based in Mokopane, Limpopo, we support active operations with practical solutions designed around safety, durability, and compliance with South African National Standards (SANS).
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-[#D8DCE2] pt-6">
@@ -206,7 +227,7 @@ export function HomePage() {
             ))}
           </div>
 
-          {/* Clean index for remaining 6 services */}
+          {/* Clean index for remaining 5 services */}
           <div className="mt-10 border-t border-[#D8DCE2] pt-8">
             <p className="mb-5 text-xs font-mono uppercase tracking-[0.08em] text-[#5B6778]">
               Additional Specialised Capabilities
@@ -364,7 +385,7 @@ export function HomePage() {
                     Slope netting, scaling, or rock bolting only
                   </td>
                   <td className="py-5 font-medium text-white">
-                    Rope-access scaling, rock bolting &amp; mesh plus integrated safety fabrication and dewatering support
+                    Rope-access scaling, nylon rockfall netting, rock bolting, mining plant silo &amp; bin cleaning, plus integrated fabrication and dewatering support
                   </td>
                 </tr>
                 <tr>
@@ -397,7 +418,7 @@ export function HomePage() {
                     Dispatched from regional offices outside the pit belt
                   </td>
                   <td className="py-5 font-medium text-white">
-                    Operating directly from Mapela, 0610, Limpopo with active Valterra Platinum Mine delivery
+                    Operating directly from 67 Sussex Street, Mokopane, 0600, Limpopo with active Valterra Platinum Mine delivery
                   </td>
                 </tr>
               </tbody>

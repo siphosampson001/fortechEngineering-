@@ -246,7 +246,7 @@ export function Layout({ children }: LayoutProps) {
             <p>
               &copy; {new Date().getFullYear()} {COMPANY_INFO.legalName} All rights reserved.
             </p>
-            <p>Mapela, Limpopo, South Africa</p>
+            <p>Mokopane, Limpopo, South Africa</p>
           </div>
         </div>
       </footer>
