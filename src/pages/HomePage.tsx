@@ -18,54 +18,68 @@ import {
 import { MediaFrame } from '../components/MediaFrame';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
-const HERO_SLIDES: { src: string; alt: string; label: string; position?: string }[] = [
+const HERO_SLIDES: {
+  src: string;
+  alt: string;
+  label: string;
+  position?: string;
+  fit?: 'cover' | 'contain';
+}[] = [
   {
     src: IMAGES.nylonNetWide,
     alt: 'Yellow nylon rockfall protection net installed across a steep mining high wall',
     label: 'High-Wall Nylon Rockfall Net',
-    position: 'object-center',
+    position: 'object-[50%_38%]',
+    fit: 'cover',
   },
   {
     src: IMAGES.nylonNetRopeAccess,
     alt: 'Rope-access technicians installing yellow nylon rockfall protection netting on a steep high wall',
     label: 'Rope-Access High-Wall Net Installation',
-    position: 'object-[center_42%]',
+    position: 'object-center',
+    fit: 'contain',
   },
   {
     src: IMAGES.heroMining,
     alt: 'Open-pit platinum mining operation and structural steel processing infrastructure in South Africa at golden hour',
     label: 'Open-Pit Mining Infrastructure',
     position: 'object-center',
+    fit: 'cover',
   },
   {
     src: IMAGES.slopeStabilisation,
     alt: 'Open-pit mine high-wall rock slope stabilized with galvanized steel mesh netting and rock bolts',
     label: 'Slope Stabilisation & Ground Support',
     position: 'object-center',
+    fit: 'cover',
   },
   {
     src: IMAGES.truckBumper,
     alt: 'Custom-welded heavy steel mining haul truck bumper and impact shield fabrication inside workshop',
     label: 'Heavy Truck Bumper Fabrication',
     position: 'object-center',
+    fit: 'cover',
   },
   {
     src: IMAGES.workshopPortal,
     alt: 'Completed 1,200 square metre dark steel portal frame workshop with concrete slab and V-drain',
     label: 'Structural Steel Portal Frame Workshop',
-    position: 'object-center',
+    position: 'object-[50%_40%]',
+    fit: 'cover',
   },
   {
     src: IMAGES.mechanicalPiping,
     alt: 'Industrial process piping manifold, flanged valves, and galvanized HVAC ductwork',
     label: 'Process Piping & Mechanical Systems',
     position: 'object-center',
+    fit: 'cover',
   },
   {
     src: IMAGES.electricalSwitchgear,
     alt: 'Industrial electrical switchgear and power distribution room with overhead galvanized cable trays',
     label: 'Power Distribution & Switchgear',
     position: 'object-center',
+    fit: 'cover',
   },
 ];
 
@@ -92,29 +106,57 @@ export function HomePage() {
 
   return (
     <div>
-      {/* 1. Full-Bleed Rotating Industrial Hero */}
+      {/* 1. Full-Width Rotating Industrial Showcase */}
       <section
-        className="relative min-h-[600px] overflow-hidden bg-[#0A0E14] text-white lg:min-h-[680px]"
+        className="relative h-[420px] w-full overflow-hidden bg-[#0A0E14] sm:h-[520px] md:h-[620px] lg:h-[740px]"
         aria-roledescription="carousel"
         aria-label="Fortech Engineering showcase"
       >
         {HERO_SLIDES.map((slide, index) => {
           const isActive = index === activeSlide;
+          const isPortraitContain = slide.fit === 'contain';
           return (
-            <img
+            <div
               key={slide.src}
-              src={slide.src}
-              alt={slide.alt}
-              loading={index === 0 ? 'eager' : 'lazy'}
-              decoding={index === 0 ? 'sync' : 'async'}
-              referrerPolicy="no-referrer"
               aria-hidden={!isActive}
-              className={`absolute inset-0 h-full w-full object-cover transition-all duration-1000 ease-in-out ${
-                slide.position ?? 'object-center'
-              } ${
-                isActive ? 'scale-100 opacity-100' : 'scale-[1.03] opacity-0'
+              className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+                isActive ? 'opacity-100' : 'opacity-0'
               }`}
-            />
+            >
+              {isPortraitContain ? (
+                <>
+                  {/* Full-bleed bright ambient fill so portrait photo spans the entire banner harmoniously */}
+                  <img
+                    src={slide.src}
+                    alt=""
+                    aria-hidden="true"
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    decoding={index === 0 ? 'sync' : 'async'}
+                    referrerPolicy="no-referrer"
+                    className="absolute inset-0 h-full w-full scale-110 object-cover object-center opacity-70 blur-xl"
+                  />
+                  <div className="relative flex h-full w-full items-center justify-center">
+                    <img
+                      src={slide.src}
+                      alt={slide.alt}
+                      loading={index === 0 ? 'eager' : 'lazy'}
+                      decoding={index === 0 ? 'sync' : 'async'}
+                      referrerPolicy="no-referrer"
+                      className="h-full w-auto max-w-full object-contain"
+                    />
+                  </div>
+                </>
+              ) : (
+                <img
+                  src={slide.src}
+                  alt={slide.alt}
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  decoding={index === 0 ? 'sync' : 'async'}
+                  referrerPolicy="no-referrer"
+                  className={`h-full w-full object-cover ${slide.position ?? 'object-center'}`}
+                />
+              )}
+            </div>
           );
         })}
 
